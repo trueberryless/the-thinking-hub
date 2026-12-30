@@ -2,7 +2,6 @@ import { unified } from '@astrojs/markdown-remark'
 import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
-import playformInline from '@playform/inline'
 import remarkMath from 'remark-math'
 import remarkDirective from 'remark-directive'
 import rehypeKatex from 'rehype-katex'
@@ -18,6 +17,9 @@ import path from 'path'
 
 export default defineConfig({
   site: themeConfig.site.website,
+  build: {
+    inlineStylesheets: 'always'
+  },
   image: {
     service: {
       entrypoint: 'astro/assets/services/sharp',
@@ -40,13 +42,7 @@ export default defineConfig({
       wrap: false
     }
   },
-  integrations: [
-    playformInline({
-      Exclude: [(file) => file.toLowerCase().includes('katex')]
-    }),
-    mdx(),
-    sitemap()
-  ],
+  integrations: [mdx(), sitemap()],
   vite: {
     resolve: {
       alias: {
